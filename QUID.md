@@ -5,7 +5,7 @@ Au départ, certaines réponses sont des hypothèses : la colonne de droite dit 
 
 - Compétition : `playground-series-s5e12` — Diabetes Prediction Challenge — https://www.kaggle.com/competitions/playground-series-s5e12
 - Équipe : Moussa (protocole, expériences, soumissions) · Kalil (EDA, vérification des essais)
-- Statut : compétition **terminée**. Soumission tardive possible : *oui / non — capture le JJ/MM/2026*. Un score tardif n'a **pas de classement actif** : on ne parlera pas de « place ».
+- Statut : compétition **terminée** (1er déc. 2025 → 1er janv. 2026, 4 206 équipes). **Soumission tardive possible** : bouton « Late Submission » présent, capture du 17/12/2026. Un score tardif n'a **pas de classement actif** : on ne parlera pas de « place ».
 
 ## Q — Question
 
@@ -39,7 +39,10 @@ Conclusion de l'EDA (Kalil, `notebooks/annexe_validation.ipynb`) :
 
 ## I — Indicateurs
 
-- Métrique officielle : **ROC AUC** entre la probabilité prédite et la cible observée — *phrase exacte à recopier depuis l'onglet Evaluation*.
+- Métrique officielle (page Overview, relevée le 17/12/2026) : **ROC AUC**.
+  - Objectif officiel (vu avec la traduction automatique du navigateur) : « Prédire la probabilité qu'un patient soit diagnostiqué avec le diabète ».
+  - Tag de la compétition : **Roc Auc Score**.
+  - ⚠️ La section *Evaluation* ne contient que le texte modèle de Kaggle (« Voici un exemple d'une page d'évaluation typique »), sans phrase de métrique. La métrique est donc établie par le tag officiel et l'objectif ; à confirmer par le premier score reçu (une soumission constante doit donner 0,5).
 - Sens : **plus haut = mieux** (0,5 = hasard, 1 = parfait).
 - Fichier attendu : une **probabilité** dans [0, 1] par `id` ; colonnes `id,diagnosed_diabetes` (à confirmer sur `sample_submission.csv`). Jamais de 0/1.
 - Référence : modèle constant `E00_reference`, AUC attendue 0,5. Tout modèle doit battre cette référence sur **les mêmes folds**.
@@ -74,8 +77,8 @@ Conclusion de l'EDA (Kalil, `notebooks/annexe_validation.ipynb`) :
 
 ## Point C1 — validation
 
-- [ ] URL et accès vérifiés (capture « Late Submission »)
-- [x] QUID rédigé en quatre réponses (U à compléter avec l'EDA)
+- [x] URL et accès vérifiés (capture « Late Submission » du 17/12/2026)
+- [x] QUID rédigé en quatre réponses (U complété avec l'EDA de Kalil)
 - [x] Split et métrique justifiés (EDA : pas d'effet id, décalage train/test documenté)
 - [ ] `python run.py check` sans erreur, `runs/inspection.md` relu
 - [x] Décision métier (seuil, rappel visé, équité) annoncée avant les résultats
