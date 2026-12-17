@@ -1,0 +1,23 @@
+# Données de compétition : jamais sur GitHub (règles de redistribution)
+data/*
+!data/README.md
+*.zip
+# Sorties lourdes et soumissions (prédictions sur le test)
+runs/
+# Secrets
+kaggle.json
+.env
+# Environnement Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+# Système
+.DS_Store
+Thumbs.db
+catboost_info/
+
+# Ancien depot cree par erreur dans ce dossier (a supprimer)
+prediction diabete/

@@ -1,0 +1,19 @@
+{
+  "competition": "playground-series-s5e12",
+  "url": "https://www.kaggle.com/competitions/playground-series-s5e12",
+  "target": "diagnosed_diabetes",
+  "id_col": "id",
+  "task": "classification",
+  "metric": "roc_auc",
+  "greater_is_better": true,
+  "positive_label": 1,
+  "split": "stratified",
+  "split_reason": "PROVISOIRE : patients supposés indépendants -> aléatoire stratifié. À confirmer à l'inspection : un écart train/test lié à l'id est signalé par la communauté.",
+  "group_col": null,
+  "time_col": null,
+  "n_folds": 5,
+  "seed": 2026,
+  "drop_cols": [],
+  "row_limit": null,
+  "protocol_approved": false
+}
