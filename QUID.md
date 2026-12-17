@@ -5,7 +5,7 @@ Au départ, certaines réponses sont des hypothèses : la colonne de droite dit 
 
 - Compétition : `playground-series-s5e12` — Diabetes Prediction Challenge — https://www.kaggle.com/competitions/playground-series-s5e12
 - Équipe : Moussa (protocole, expériences, soumissions) · Kalil (EDA, vérification des essais)
-- Statut : compétition **terminée**. Soumission tardive possible : *oui / non — capture le JJ/MM/2026*. Un score tardif n'a **pas de classement actif** : on ne parlera pas de « place ».
+- Statut : compétition **terminée** (1er déc. 2025 → 1er janv. 2026, 4 206 équipes). **Soumission tardive possible** : bouton « Late Submission » présent, capture du 17/12/2026. Un score tardif n'a **pas de classement actif** : on ne parlera pas de « place ».
 
 ## Q — Question
 
@@ -27,18 +27,22 @@ Limites dites dès le départ : données **synthétiques** (générées par Kagg
 - Ordre / décalage : pas de date, **mais** un décalage train/test et un effet lié à l'`id` sont signalés par la communauté. À mesurer : AUC adversariale train/test, taux de diabète par tranche d'`id`.
 - **Split proposé (provisoire)** : validation croisée **stratifiée, 5 folds, graine 2026**, `id` retiré des variables. Si l'EDA confirme un décalage lié à l'`id`, on compare avec une validation qui l'imite (dernières lignes par `id`) **avant** de valider C1.
 
-Conclusion de l'EDA (3 lignes, à compléter par Kalil) :
-- Une ligne = …
-- Décalage train/test = oui / non (AUC adversariale = …)
-- Split retenu = … parce que …
+Conclusion de l'EDA (Kalil, `notebooks/annexe_validation.ipynb`) :
+- **Une ligne** = le bilan synthétique d'une personne avant dépistage (mesures, habitudes, antécédents supposés disponibles à cet instant). 62,33 % de positifs, aucun manque, aucun doublon, aucun profil partagé train/test.
+- **Fuites** : aucune alerte, la meilleure variable seule atteint une AUC de 0,597 (activité physique). À confirmer : le moment de collecte des antécédents et des analyses sanguines.
+- **Décalage train/test = oui** : AUC adversariale hors pli **0,619** (activité physique, triglycérides, IMC). **L'id ne porte pas de signal** : AUC de l'id seul 0,49996, taux stable entre 61,9 % et 62,8 % sur 20 tranches.
+- **Split retenu = stratifié 5 folds, graine 2026, sans id**, parce qu'aucune tendance selon l'id ne justifie une validation « derniers id ». **Conséquence** : le score local peut être optimiste pour le test ; l'écart local / public sera mesuré et documenté, pas corrigé en réglant sur le public.
 
 | Réponse au départ | Confirmé ou modifié à la fin |
 |---|---|
-| Personnes indépendantes, split stratifié 5 folds | |
+| Personnes indépendantes, split stratifié 5 folds | Confirmé (pas d'effet id) ; décalage train/test réel (AUC adversariale 0,619) → portée du score à nuancer |
 
 ## I — Indicateurs
 
-- Métrique officielle : **ROC AUC** entre la probabilité prédite et la cible observée — *phrase exacte à recopier depuis l'onglet Evaluation*.
+- Métrique officielle (page Overview, relevée le 17/12/2026) : **ROC AUC**.
+  - Objectif officiel (vu avec la traduction automatique du navigateur) : « Prédire la probabilité qu'un patient soit diagnostiqué avec le diabète ».
+  - Tag de la compétition : **Roc Auc Score**.
+  - ⚠️ La section *Evaluation* ne contient que le texte modèle de Kaggle (« Voici un exemple d'une page d'évaluation typique »), sans phrase de métrique. La métrique est donc établie par le tag officiel et l'objectif ; à confirmer par le premier score reçu (une soumission constante doit donner 0,5).
 - Sens : **plus haut = mieux** (0,5 = hasard, 1 = parfait).
 - Fichier attendu : une **probabilité** dans [0, 1] par `id` ; colonnes `id,diagnosed_diabetes` (à confirmer sur `sample_submission.csv`). Jamais de 0/1.
 - Référence : modèle constant `E00_reference`, AUC attendue 0,5. Tout modèle doit battre cette référence sur **les mêmes folds**.
@@ -73,9 +77,9 @@ Conclusion de l'EDA (3 lignes, à compléter par Kalil) :
 
 ## Point C1 — validation
 
-- [ ] URL et accès vérifiés (capture « Late Submission »)
-- [x] QUID rédigé en quatre réponses (U à compléter avec l'EDA)
-- [ ] Split et métrique justifiés (après EDA : décalage `id` / train-test)
+- [x] URL et accès vérifiés (capture « Late Submission » du 17/12/2026)
+- [x] QUID rédigé en quatre réponses (U complété avec l'EDA de Kalil)
+- [x] Split et métrique justifiés (EDA : pas d'effet id, décalage train/test documenté)
 - [ ] `python run.py check` sans erreur, `runs/inspection.md` relu
 - [x] Décision métier (seuil, rappel visé, équité) annoncée avant les résultats
 - [ ] Accord du binôme / du prof → `"protocol_approved": true`
