@@ -27,14 +27,15 @@ Limites dites dès le départ : données **synthétiques** (générées par Kagg
 - Ordre / décalage : pas de date, **mais** un décalage train/test et un effet lié à l'`id` sont signalés par la communauté. À mesurer : AUC adversariale train/test, taux de diabète par tranche d'`id`.
 - **Split proposé (provisoire)** : validation croisée **stratifiée, 5 folds, graine 2026**, `id` retiré des variables. Si l'EDA confirme un décalage lié à l'`id`, on compare avec une validation qui l'imite (dernières lignes par `id`) **avant** de valider C1.
 
-Conclusion de l'EDA (3 lignes, à compléter par Kalil) :
-- Une ligne = …
-- Décalage train/test = oui / non (AUC adversariale = …)
-- Split retenu = … parce que …
+Conclusion de l'EDA (Kalil, `notebooks/annexe_validation.ipynb`) :
+- **Une ligne** = le bilan synthétique d'une personne avant dépistage (mesures, habitudes, antécédents supposés disponibles à cet instant). 62,33 % de positifs, aucun manque, aucun doublon, aucun profil partagé train/test.
+- **Fuites** : aucune alerte, la meilleure variable seule atteint une AUC de 0,597 (activité physique). À confirmer : le moment de collecte des antécédents et des analyses sanguines.
+- **Décalage train/test = oui** : AUC adversariale hors pli **0,619** (activité physique, triglycérides, IMC). **L'id ne porte pas de signal** : AUC de l'id seul 0,49996, taux stable entre 61,9 % et 62,8 % sur 20 tranches.
+- **Split retenu = stratifié 5 folds, graine 2026, sans id**, parce qu'aucune tendance selon l'id ne justifie une validation « derniers id ». **Conséquence** : le score local peut être optimiste pour le test ; l'écart local / public sera mesuré et documenté, pas corrigé en réglant sur le public.
 
 | Réponse au départ | Confirmé ou modifié à la fin |
 |---|---|
-| Personnes indépendantes, split stratifié 5 folds | |
+| Personnes indépendantes, split stratifié 5 folds | Confirmé (pas d'effet id) ; décalage train/test réel (AUC adversariale 0,619) → portée du score à nuancer |
 
 ## I — Indicateurs
 
@@ -75,7 +76,7 @@ Conclusion de l'EDA (3 lignes, à compléter par Kalil) :
 
 - [ ] URL et accès vérifiés (capture « Late Submission »)
 - [x] QUID rédigé en quatre réponses (U à compléter avec l'EDA)
-- [ ] Split et métrique justifiés (après EDA : décalage `id` / train-test)
+- [x] Split et métrique justifiés (EDA : pas d'effet id, décalage train/test documenté)
 - [ ] `python run.py check` sans erreur, `runs/inspection.md` relu
 - [x] Décision métier (seuil, rappel visé, équité) annoncée avant les résultats
 - [ ] Accord du binôme / du prof → `"protocol_approved": true`
