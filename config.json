@@ -15,5 +15,5 @@
   "seed": 2026,
   "drop_cols": [],
   "row_limit": null,
-  "protocol_approved": false
+  "protocol_approved": true
 }
