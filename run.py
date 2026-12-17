@@ -38,6 +38,12 @@ def main(argv=None):
     s.add_argument("--regle", required=True)
     s.add_argument("--preuve", required=True)
     s.add_argument("--limite", required=True)
+    s = sub.add_parser("seuil", help="décision métier : choisir un seuil sur les OOF d'un essai")
+    s.add_argument("id")
+    s.add_argument("--rappel", type=float, default=0.90, help="rappel minimal visé (défaut 0.90)")
+    s.add_argument("--capacite", type=float, help="part des patients qu'on peut tester (ex. 0.5)")
+    s.add_argument("--cout-fn", type=float, help="coût d'un diabétique raté, en nombre de tests en trop")
+    s.add_argument("--groupes", nargs="*", default=[], help="colonnes pour le rappel par sous-groupe")
     s = sub.add_parser("submit", help="réentraîner la version figée et écrire un CSV contrôlé")
     s.add_argument("--mode", choices=["refit", "folds"], default="refit")
     s = sub.add_parser("status", help="noter le statut RÉEL reçu sur Kaggle")
@@ -86,6 +92,11 @@ def main(argv=None):
             print("Journal mis à jour.")
         elif args.cmd == "decide":
             print("Décision figée :", ev.decide(cfg, args.id, args.regle, args.preuve, args.limite))
+        elif args.cmd == "seuil":
+            from quidlab.threshold import report
+            path, text = report(cfg, args.id, args.rappel, args.capacite, args.cout_fn, 1.0, args.groupes)
+            print(text)
+            print(f"\nRapport écrit : {path}")
         elif args.cmd == "submit":
             path, note = ev.submit(cfg, args.mode)
             print(f"Fichier contrôlé : {path} ({note})")

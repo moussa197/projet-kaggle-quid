@@ -48,7 +48,18 @@ def encode_target(train, cfg):
         return raw.astype(float).to_numpy(), None
     if cfg.metric == "roc_auc":
         pos = str(cfg.positive_label)
-        labels = raw.astype(str)
+        if pd.api.types.is_numeric_dtype(raw):
+            # cible lue en float (1.0 / 0.0) : on compare des nombres, pas du texte
+            try:
+                pos_num = float(cfg.positive_label)
+            except (TypeError, ValueError):
+                pos_num = None
+            if pos_num is not None:
+                labels = raw.astype(float).map(lambda v: pos if v == pos_num else str(v))
+            else:
+                labels = raw.astype(str)
+        else:
+            labels = raw.astype(str)
         if pos not in set(labels):
             raise ValueError(f"positive_label « {pos} » absent de la cible (valeurs : {sorted(set(labels))[:10]})")
         if labels.nunique() != 2:

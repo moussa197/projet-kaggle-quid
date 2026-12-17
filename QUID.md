@@ -63,12 +63,21 @@ Conclusion de l'EDA (3 lignes, à compléter par Kalil) :
 - **Score public** : retour complémentaire, **pas** critère de réglage. En cas d'écart local / public : vérifier fichier, métrique, protocole, puis documenter.
 - **Sélection finale Kaggle (2 soumissions)** : la version figée dans `journal/decision.json` + une version différente et plus simple comme sécurité.
 
+### Décision métier : le seuil
+
+- Le modèle ne diagnostique pas : il décide **qui est invité à une prise de sang de confirmation**.
+- Rater un diabétique coûte bien plus cher qu'un test en trop → on privilégie le **rappel**.
+- **Règle** : seuil le plus haut qui garde **au moins 90 % des diabétiques détectés**, choisi sur les prédictions OOF (jamais sur le test ni le score public).
+- **Seuil provisoire : 0,447** (LightGBM, AUC 0,727) → 82 % des patients invités, 90 % des diabétiques détectés.
+- Le fichier Kaggle reste des probabilités : le seuil sert la décision, pas la soumission.
+
 ## Point C1 — validation
 
 - [ ] URL et accès vérifiés (capture « Late Submission »)
 - [x] QUID rédigé en quatre réponses (U à compléter avec l'EDA)
 - [ ] Split et métrique justifiés (après EDA : décalage `id` / train-test)
 - [ ] `python run.py check` sans erreur, `runs/inspection.md` relu
+- [x] Décision métier (seuil, rappel visé, équité) annoncée avant les résultats
 - [ ] Accord du binôme / du prof → `"protocol_approved": true`
 
 ## Bilan (fin de projet)
