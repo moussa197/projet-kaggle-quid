@@ -3,53 +3,73 @@
 À remplir **avant** toute expérience (point C1), puis à relire à la fin (bilan).
 Au départ, certaines réponses sont des hypothèses : la colonne de droite dit ce que les expériences ont confirmé ou changé.
 
-Compétition : `playground-series-s5e12` — Diabetes Prediction Challenge — https://www.kaggle.com/competitions/playground-series-s5e12
-Accès et règles vérifiés le : *date* — compétition **terminée** : soumission tardive possible ? *oui / non (capture)* ; score sans classement actif.
+- Compétition : `playground-series-s5e12` — Diabetes Prediction Challenge — https://www.kaggle.com/competitions/playground-series-s5e12
+- Équipe : Moussa (protocole, expériences, soumissions) · Kalil (EDA, vérification des essais)
+- Statut : compétition **terminée**. Soumission tardive possible : *oui / non — capture le JJ/MM/2026*. Un score tardif n'a **pas de classement actif** : on ne parlera pas de « place ».
 
 ## Q — Question
 
-> Nous prédisons la probabilité **qu'une personne soit diagnostiquée diabétique** (`diagnosed_diabetes`) **pour chaque personne** du test, **à partir de ses informations démographiques, de mode de vie et de santé**.
-> Cette prédiction pourrait aider à **décider qui inviter en priorité à un dépistage** (scénario pédagogique : données synthétiques, aucune utilité médicale démontrée).
+> **Nous prédisons** la probabilité qu'une personne soit diagnostiquée diabétique (`diagnosed_diabetes`, 0/1) **pour** chaque personne du jeu de test (une ligne = une personne),
+> **au moment** d'un bilan de santé de routine, avant tout test de diagnostic du diabète, avec seulement ce qui est connu à cet instant (démographie, mode de vie, mesures de santé, antécédents).
+> **Cette prédiction pourrait aider à** classer les personnes par niveau de risque pour inviter en priorité les plus à risque à un dépistage.
+
+Limites dites dès le départ : données **synthétiques** (générées par Kaggle), donc aucune utilité médicale démontrée ; l'AUC mesure un classement, pas une décision (le seuil dépendrait de la capacité de dépistage, non fournie ici).
 
 | Réponse au départ | Confirmé ou modifié à la fin |
 |---|---|
-| Classer les personnes par risque de diabète diagnostiqué | |
+| Classer les personnes par risque de diabète diagnostiqué, au moment d'un bilan | |
 
-## U — Univers
+## U — Univers *(partie de Kalil : conclusions de l'EDA, `notebooks/01_eda.ipynb`)*
 
-- Une ligne représente : une personne (700 000 lignes d'entraînement, 26 colonnes dont `id` et la cible).
-- Les variables sont disponibles : à vérifier une par une. Une variable qui découle du diagnostic (traitement, suivi…) serait une fuite → `drop_cols`.
-- Des lignes partagent-elles une personne ou une source ? Données synthétiques : a priori non, à vérifier (doublons).
-- Existe-t-il un ordre temporel ? Pas de date, **mais** la communauté signale que train et test n'ont pas la même distribution et qu'un effet lié à l'`id` existe. À mesurer à l'inspection : l'`id` porte-t-il un signal ? les distributions train/test diffèrent-elles ?
-- Données synthétiques générées par Kaggle à partir d'un jeu réel de diabète.
-- **Split retenu (provisoire)** : aléatoire stratifié, 5 folds, graine 2026. Si l'inspection confirme un décalage lié à l'`id`, comparer avec une validation qui imite ce décalage (ex. dernières lignes par `id` en validation) avant de valider C1.
+- Une ligne représente : une personne (train 700 000 lignes × 26 colonnes, dont `id` et la cible).
+- Disponibles au moment de prédire : à vérifier variable par variable. Toute variable qui découle du diagnostic (traitement, suivi…) serait une **fuite** → `drop_cols`.
+- Lignes liées (même personne, même source) : données synthétiques, a priori non — vérifier les doublons.
+- Ordre / décalage : pas de date, **mais** un décalage train/test et un effet lié à l'`id` sont signalés par la communauté. À mesurer : AUC adversariale train/test, taux de diabète par tranche d'`id`.
+- **Split proposé (provisoire)** : validation croisée **stratifiée, 5 folds, graine 2026**, `id` retiré des variables. Si l'EDA confirme un décalage lié à l'`id`, on compare avec une validation qui l'imite (dernières lignes par `id`) **avant** de valider C1.
+
+Conclusion de l'EDA (3 lignes, à compléter par Kalil) :
+- Une ligne = …
+- Décalage train/test = oui / non (AUC adversariale = …)
+- Split retenu = … parce que …
 
 | Réponse au départ | Confirmé ou modifié à la fin |
 |---|---|
-| | |
+| Personnes indépendantes, split stratifié 5 folds | |
 
 ## I — Indicateurs
 
-- Métrique officielle (copiée de la page Evaluation) : ROC AUC — *recopier la phrase exacte*
-- Sens : plus haut = mieux
-- Ce que le fichier doit contenir : une **probabilité** ; format `id,diagnosed_diabetes` (à vérifier sur sample_submission.csv)
-- Référence : modèle constant (`E00_reference`), AUC attendue 0,5
-- On ne compare jamais ce score à celui d’une autre compétition.
+- Métrique officielle : **ROC AUC** entre la probabilité prédite et la cible observée — *phrase exacte à recopier depuis l'onglet Evaluation*.
+- Sens : **plus haut = mieux** (0,5 = hasard, 1 = parfait).
+- Fichier attendu : une **probabilité** dans [0, 1] par `id` ; colonnes `id,diagnosed_diabetes` (à confirmer sur `sample_submission.csv`). Jamais de 0/1.
+- Référence : modèle constant `E00_reference`, AUC attendue 0,5. Tout modèle doit battre cette référence sur **les mêmes folds**.
+- Repère externe (non comparable tel quel) : des notebooks publics annoncent ≈ 0,72 en validation locale ; un projet public a 0,728 en local mais 0,685 sur le classement public → le décalage train/test peut rendre la CV optimiste.
+- On ne compare jamais ce score à celui d'une autre compétition (ex. 0,958 en fraude S6E11).
 
 ## D — Décision
 
-- Règle de choix, annoncée avant les résultats : *ex. meilleure moyenne par fold parmi les essais annoncés ; si l’écart est inférieur à l’écart-type des folds, on garde le plus simple.*
-- Budget : *N essais × K folds = … fits, durée estimée …*
-- Rôle du score public : retour complémentaire, pas critère de réglage.
-- Sélection finale Kaggle (2 soumissions) : la version figée + une version différente comme sécurité.
+- **Règle de choix, annoncée avant les résultats** : on retient l'essai avec la **meilleure moyenne d'AUC par fold** parmi les essais annoncés dans le plan. Si l'écart avec un essai plus simple est inférieur à l'écart-type entre folds, ou s'il n'apparaît pas dans au moins 4 folds sur 5, on garde **le plus simple**.
+- **Plan d'essais annoncé** (une modification à la fois) :
+
+| Essai | Modification | Hypothèse |
+|---|---|---|
+| E00_reference | modèle constant | point de départ, AUC ≈ 0,5 |
+| E01_lineaire | régression logistique | un modèle simple capte déjà l'essentiel du signal |
+| E02_lineaire_log1p | + log des variables asymétriques | les variables très étirées gênent le linéaire |
+| E03_lightgbm | LightGBM | les interactions (âge × IMC…) apportent du signal |
+| E04_lightgbm_counts | + fréquences des valeurs | la fréquence d'une valeur porte un signal (vu en S6E11) |
+| E05_lightgbm_te | + encodage par la cible (dans le fold) | les catégories ont un effet mieux résumé par leur taux |
+
+- **Budget** : 6 essais × 5 folds = **30 fits CV** + 1 test technique + 1 réentraînement par soumission. Durée à mesurer sur le test technique ; si un fit LightGBM dépasse 2 min, on travaille d'abord sur 100 000 lignes (graine 2026) **en le disant**, puis on confirme sur tout le train.
+- **Score public** : retour complémentaire, **pas** critère de réglage. En cas d'écart local / public : vérifier fichier, métrique, protocole, puis documenter.
+- **Sélection finale Kaggle (2 soumissions)** : la version figée dans `journal/decision.json` + une version différente et plus simple comme sécurité.
 
 ## Point C1 — validation
 
-- [ ] URL et accès vérifiés
-- [ ] QUID rédigé en quatre réponses
-- [ ] Split et métrique proposés et justifiés
+- [ ] URL et accès vérifiés (capture « Late Submission »)
+- [x] QUID rédigé en quatre réponses (U à compléter avec l'EDA)
+- [ ] Split et métrique justifiés (après EDA : décalage `id` / train-test)
 - [ ] `python run.py check` sans erreur, `runs/inspection.md` relu
-- [ ] Accord obtenu → `"protocol_approved": true`
+- [ ] Accord du binôme / du prof → `"protocol_approved": true`
 
 ## Bilan (fin de projet)
 
