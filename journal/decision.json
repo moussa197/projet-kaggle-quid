@@ -1,0 +1,29 @@
+{
+ "date": "2026-12-17T13:15:55",
+ "competition": "playground-series-s5e12",
+ "experience_retenue": "E05_lightgbm_te",
+ "regle_de_choix": "meilleure moyenne d'AUC par fold parmi les essais annoncés ; gain > écart-type et présent dans la plupart des folds",
+ "preuve": "AUC 0,7303 (écart-type 0,0004), meilleure sur 5/5 folds contre E04 (+0,0023) et contre E03 (0,7274)",
+ "limite": "gain de quelques millièmes ; ne change presque rien au seuil métier (82 % invités à 90 % de rappel) ; décalage train/test (AUC adversariale 0,619)",
+ "metrique": "roc_auc",
+ "moyenne_folds": 0.7302676992166528,
+ "scores_folds": [
+  0.729857685885243,
+  0.7307278946369608,
+  0.7298208302260251,
+  0.7307065307337478,
+  0.7302255546012875
+ ],
+ "split_hash": "06abfd0d956b865a",
+ "data_hash": "199131861cc323e3-d11df43d01ecb8c1",
+ "configuration": {
+  "hypothese": "Le taux de la cible par valeur exacte apporte une information que les arbres ne voient pas seuls.",
+  "parent": "E03_lightgbm",
+  "changement": "variables : + encodage par la cible (appris dans chaque fold, K-fold interne)",
+  "model": "lightgbm",
+  "features": [
+   "target_encoding"
+  ]
+ },
+ "statut_du_score": "résultat de développement (la sélection a utilisé cette validation)"
+}

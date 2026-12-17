@@ -1,0 +1,29 @@
+{
+ "date": "2026-12-17T12:45:53",
+ "competition": "playground-series-s5e12",
+ "experience_retenue": "E01_lineaire",
+ "regle_de_choix": "C2 : vérifier la chaîne complète avec le meilleur des deux premiers essais",
+ "preuve": "AUC moyenne par fold de E01 supérieure à la référence 0,5 sur les mêmes 5 folds",
+ "limite": "version provisoire, avant les essais LightGBM ; décalage train/test (AUC adversariale 0,619)",
+ "metrique": "roc_auc",
+ "moyenne_folds": 0.6944186918857712,
+ "scores_folds": [
+  0.6945708664934468,
+  0.6947229067909146,
+  0.6934299815224031,
+  0.6949619750751509,
+  0.6944077295469409
+ ],
+ "split_hash": "06abfd0d956b865a",
+ "data_hash": "199131861cc323e3-d11df43d01ecb8c1",
+ "configuration": {
+  "hypothese": "Un modèle linéaire régularisé capte déjà une bonne partie du signal.",
+  "parent": "E00_reference",
+  "changement": "modèle : constant -> régression linéaire/logistique (C=0.1)",
+  "model": "linear",
+  "params": {
+   "C": 0.1
+  }
+ },
+ "statut_du_score": "résultat de développement (la sélection a utilisé cette validation)"
+}
